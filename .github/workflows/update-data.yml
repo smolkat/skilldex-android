@@ -1,0 +1,36 @@
+name: Update OSRS Wiki Skill Dataset
+
+on:
+  schedule:
+    - cron: '17 4 * * 1'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  scrape:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v7
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+
+      - name: Scrape OSRS Wiki training methods, quests, diaries & GE mapping
+        run: python3 tools/scrape_osrs_wiki.py
+
+      - name: Commit updated dataset if changed
+        run: |
+          if git diff --quiet app/src/main/assets/skill_data.json; then
+            echo "Dataset unchanged."
+          else
+            git config user.name "github-actions[bot]"
+            git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+            git add app/src/main/assets/skill_data.json
+            git commit -m "chore(data): refresh OSRS Wiki skill dataset & GE prices"
+            git push
+          fi
