@@ -1,3 +1,7 @@
+> [!WARNING]
+> **DEPRECATED & MOVED:** This repository has been merged into **[osrs-companion-android](https://github.com/smolkat/osrs-companion-android)** (merged in v1.0.0).
+> It is archived and read-only. Please follow active development and downloads in the new repository.
+
 # SkillDex
 
 Ultra-lightweight, zero-runtime-dependency native Kotlin Android companion app for Old School RuneScape (`com.smolkat.skilldex`), focused on fast, cheap, and optimal skill progression across all **24 skills (including Sailing)**.
